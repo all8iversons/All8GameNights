@@ -78,13 +78,25 @@ export function Scoreboard({
                     aria-label={`Subtract 100 points from ${participant.displayName}`}
                     onClick={() => void onScore(participant.id, -100)}
                   >
-                    −
+                    −100
+                  </button>
+                  <button
+                    aria-label={`Subtract 50 points from ${participant.displayName}`}
+                    onClick={() => void onScore(participant.id, -50)}
+                  >
+                    −50
+                  </button>
+                  <button
+                    aria-label={`Add 50 points to ${participant.displayName}`}
+                    onClick={() => void onScore(participant.id, 50)}
+                  >
+                    +50
                   </button>
                   <button
                     aria-label={`Add 100 points to ${participant.displayName}`}
                     onClick={() => void onScore(participant.id, 100)}
                   >
-                    +
+                    +100
                   </button>
                 </span>
               )}

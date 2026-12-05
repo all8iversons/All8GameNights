@@ -37,16 +37,18 @@ test('host creates a night, starts the game, and updates live scores', async ({ 
     await expect(teamStandings).toContainText(name);
   }
 
-  await page.getByRole('button', { name: /add 100 points to Alex/i }).click();
+  await page.getByRole('button', { name: /add 50 points to Alex/i }).click();
   await expect(
     page
       .getByRole('list', { name: /current standings/i })
       .locator('.score-value')
       .first(),
-  ).toHaveText('100');
-  await expect(page.getByRole('list', { name: /team standings/i }).getByText('100')).toBeVisible();
+  ).toHaveText('50');
+  await expect(page.getByRole('list', { name: /team standings/i }).getByText('50')).toBeVisible();
+  await page.getByRole('button', { name: /add 100 points to Alex/i }).click();
   await expect(page.getByText(/anyone with this spectator code can submit/i)).toBeVisible();
   await page.getByRole('button', { name: /add 100 points to Sam/i }).click();
+  await page.getByRole('button', { name: /add 50 points to Sam/i }).click();
   await expect(
     page.getByRole('list', { name: /current standings/i }).getByLabel(/rank 1/i),
   ).toHaveCount(2);

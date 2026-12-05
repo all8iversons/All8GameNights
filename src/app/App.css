@@ -356,8 +356,9 @@ h2 {
   gap: 6px;
 }
 .score-controls button {
-  width: 36px;
+  min-width: 46px;
   height: 36px;
+  padding: 0 8px;
   color: white;
   border: 1px solid var(--line);
   border-radius: 10px;
